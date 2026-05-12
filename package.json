@@ -1,0 +1,55 @@
+{
+  "name": "glass-note",
+  "version": "1.0.0",
+  "description": "Glassmorphic creative style note-taker with SQLite persistence and encryption",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder build --win"
+  },
+  "build": {
+    "appId": "com.glass-note.app",
+    "productName": "Glass Note",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json",
+      "LICENSE",
+      "README.md"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/glass-note.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/glass-note/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "electron",
+    "notes",
+    "glassmorphism",
+    "sqlite",
+    "encrypted-database",
+    "note-taking"
+  ],
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "sql.js": "^1.11.0"
+  }
+}

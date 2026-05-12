@@ -1,0 +1,141 @@
+[
+  {
+    "phase": "generate",
+    "name": "glass-note",
+    "summary": "A glassmorphic, iOS/Material-inspired note-taking app with SQLite persistence, smooth animations, and no emojis.",
+    "fileCount": 7,
+    "files": [
+      "package.json",
+      "main.js",
+      "preload.js",
+      "renderer/index.html",
+      "renderer/style.css",
+      "renderer/app.js",
+      "README.md"
+    ],
+    "timestamp": "2026-05-12T00:39:50.259Z"
+  },
+  {
+    "phase": "review",
+    "edits": [
+      "renderer/index.html",
+      "main.js"
+    ],
+    "added": [],
+    "note": "- High: Missing Content‑Security‑Policy meta tag in renderer/index.html – allows XSS if any untrusted content were injected. Add a strict CSP.\n- Medium: `notes:save` IPC handler returns `last_insert_rowid()` even for updates, returning the last inserted row ID instead of the updated note’s ID. The renderer only uses the returned ID when creating a new note, so this does not break functionality, but it is incorrect.\n- Medium: `notes:exportJSON` and `notes:importJSON` lack try‑catch around `fs.writeFileSync` / `fs.readFileSync`. If disk I/O fails, the synchronous throws cause unhandled promise rejections. Wrap with try‑catch.\n- Low: `notes:resetDemo` calls `saveDatabase()` which can throw, but the handler is synchronous so the exception becomes an unhandled rejection. Same pattern exists in other handlers. Should add error handling.",
+    "timestamp": "2026-05-12T00:40:56.539Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "1. use midnight black fro body bacground.2 replace the electron deafult grey header frame with custum farme matrhcing the body . 3. add smooth framer motion. 4. use google sans nstrument font.5 add a large same esssay as sample nnote",
+    "edits": [
+      "main.js",
+      "preload.js",
+      "renderer/index.html",
+      "renderer/style.css",
+      "renderer/app.js"
+    ],
+    "added": [],
+    "note": "- Added a custom frameless title bar to replace the default Electron header frame, matching the midnight black body background.\n- Set body background to midnight black (#08080d) and applied it consistently.\n- Integrated Google Fonts' Instrument Sans as the app-wide typeface.\n- Added smooth CSS animations/transitions inspired by Framer Motion: spring-like cubic-bezier curves, scale/tilt on interactive elements, staggered list entrance.\n- Inserted a large, thoughtful sample essay (\"The Art of Note-Taking\") as a demo note.\n- Updated window controls (minimize, maximize/restore, close) via IPC, with maximize state tracking and double-click toggle on the title bar.\n- Adjusted sidebar header to remove redundant app title (now in title bar) and reduced height.\n- Updated CSP to allow loading Instrument Sans from Google Fonts.",
+    "timestamp": "2026-05-12T00:46:10.208Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "use tailwind css like stylde as aglowing border for sidetabs",
+    "edits": [
+      "renderer/style.css"
+    ],
+    "added": [],
+    "note": "- Add a glowing border effect to sidebar note items (sidetabs) using box-shadow with the accent color, inspired by Tailwind CSS utility styles. Enhanced both `:hover` and `.active` states with a subtle glow that matches the app's accent color.\n- Only `renderer/style.css` is modified.",
+    "timestamp": "2026-05-12T00:48:14.251Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "let that glowigh light be rgb with wave like motion circlikng the border",
+    "edits": [
+      "renderer/style.css"
+    ],
+    "added": [],
+    "note": "- Modified `.note-item:hover` and `.note-item.active` in `renderer/style.css` to replace the static accent-colored box‑shadow with an animated RGB glow that cycles through colors and moves around the border, creating a wave‑like circling effect.\n- Added a `@keyframes rgbGlowCircle` animation that changes the box‑shadow color and offset in a circular pattern over 4 seconds.\n- Removed the old static box‑shadow values from those selectors; no other styles changed.",
+    "timestamp": "2026-05-12T00:50:11.026Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "1.reduce the thiklnes of the light , make it look like thinner 2. add a barander name in herder with foggy light",
+    "edits": [
+      "renderer/style.css"
+    ],
+    "added": [],
+    "note": "- Reduced glow thickness on note items: changed `border-left` from 2px/3px to 1px, reduced box-shadow blur and spread values in the `rgbGlowCircle` keyframes (max blur 6px instead of 10px, spread 2px instead of 4px).\n- Added a \"foggy light\" effect to the brand name in the title bar: applied a subtle `text-shadow` with the accent color and a blur, plus a faint pseudo-glow via `box-shadow` on the `#titlebar-label` element. This gives the brand name a soft, glowing appearance against the dark background.",
+    "timestamp": "2026-05-12T00:52:36.337Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "chnage the databse to encrypted sqllight",
+    "edits": [
+      "main.js"
+    ],
+    "added": [],
+    "note": "- Changed SQLite persistence to use AES-256-GCM encryption of the database file on disk.\n- Added `crypto` module usage in main.js for encryption/decryption.\n- On first run, a random 32-byte key is generated and stored in `encryption.key` inside the app's userData directory.\n- Database file (`notes.db`) is now written and read as encrypted data; the existing file on upgrade will be re-encrypted on first save.\n- No other files or features are modified.",
+    "timestamp": "2026-05-12T00:55:18.701Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "add git hub push ready files , deatiled readme etc",
+    "edits": [
+      "README.md",
+      "package.json"
+    ],
+    "added": [
+      ".gitignore",
+      "LICENSE"
+    ],
+    "note": "- Added `.gitignore` for Node/Electron (includes out/ for electron-builder, dist, etc.)\n- Added MIT `LICENSE` file.\n- Expanded `README.md` with detailed sections: badges, features, tech stack, install/run/build instructions, contributing, license, FAQ.\n- Updated `package.json` with `repository`, `bugs`, `license`, and `keywords` for proper GitHub metadata.\n- Preserved all existing functionality; no Electron or renderer code changed.",
+    "timestamp": "2026-05-12T00:57:32.663Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "write proper build script for widnows",
+    "edits": [
+      "package.json"
+    ],
+    "added": [],
+    "note": "- Updated `package.json` to add a proper Windows build script using `electron-builder` (NSIS installer).\n- Added `electron-builder` as a devDependency and defined a `build` configuration block targeting Windows.\n- Changed the placeholder `\"build\"` script to `\"electron-builder build --win\"`.",
+    "timestamp": "2026-05-12T00:58:14.840Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "add a proper loading screen with framer mortion splacsh that shows logo and name",
+    "edits": [
+      "renderer/index.html",
+      "renderer/style.css",
+      "renderer/app.js"
+    ],
+    "added": [],
+    "note": "- Added a loading splash screen overlay in `renderer/index.html` with the app logo and \"Glass Note\" title, styled in `renderer/style.css`. The splash uses a frosted glass background, a subtle pulsing animation on the logo, and a fade-out transition when hidden.\n- Modified `renderer/app.js` to show the splash on load, then hide it with a smooth transition after notes are loaded plus a minimum display time (1.5 seconds) for a polished framer‑motion‑like experience.",
+    "timestamp": "2026-05-12T01:00:19.859Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "chage the pusling animation a more apple inspired animation",
+    "edits": [
+      "renderer/style.css"
+    ],
+    "added": [],
+    "note": "- Modified the splash logo pulse animation (@keyframes splashPulse) to be more Apple-inspired: slower (3s), subtle scale (1.05), and a gentle glowing box-shadow that fades in/out, mimicking iOS/macOS splash breathing effects.\n- Updated the animation properties on `.splash-logo` to use the new keyframes with a smoother easing.",
+    "timestamp": "2026-05-12T01:01:49.487Z"
+  },
+  {
+    "phase": "iterate",
+    "feedback": "now update all the git hub ready files , readme etc",
+    "edits": [
+      "README.md",
+      ".gitignore"
+    ],
+    "added": [
+      "CONTRIBUTING.md"
+    ],
+    "note": "- Updated README.md with a comprehensive, professional layout: badges, feature list, screenshots placeholder, detailed Getting Started (including macOS build), Contributing section, FAQ updates, and tech stack table.\n- Updated .gitignore to include common Electron/build entries (dist/, out/, .env, *.log, etc.) and encryption key note.\n- Added new CONTRIBUTING.md file to provide clear contribution guidelines, aligning with GitHub best practices.\n- Minor style fixes to ensure all GitHub-ready files are consistent and up‑to‑date.",
+    "timestamp": "2026-05-12T01:02:53.223Z"
+  }
+]
